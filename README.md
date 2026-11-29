@@ -47,4 +47,4 @@ formulario-crud-bd/
 
 ## Uso de Inteligencia Artificial
 
-Durante el desarrollo de este proyecto se utilizó **Gemini** como herramienta de apoyo para estructurar los endpoints de la API REST, implementar consultas parametrizadas en SQLite y organizar la interfaz del cliente.
+Durante el desarrollo de este proyecto se utilizó **Gemini** como herramienta de apoyo para estructurar los endpoints de la API REST y implementar consultas parametrizadas en SQLite.
