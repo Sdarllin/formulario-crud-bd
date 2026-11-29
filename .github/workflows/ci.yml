@@ -1,0 +1,48 @@
+name: Ejecutar y Probar Formulario CRUD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: # Permite ejecutarlo manualmente con un botón desde GitHub
+
+jobs:
+  ejecutar-crud:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Instalar dependencias
+        run: npm install
+
+      - name: 4. Iniciar servidor y verificar operaciones CRUD con SQLite
+        run: |
+          npm start &
+          SERVER_PID=$!
+          sleep 3
+
+          echo "--- 1. INSERTAR registro ---"
+          curl -f -s -X POST http://localhost:3000/api/estudiantes \
+            -H "Content-Type: application/json" \
+            -d '{"nombre":"Prueba GitHub","correo":"prueba@github.com","carrera":"Informática","estado":"Activo"}'
+
+          echo -e "\n--- 2. CONSULTAR registros ---"
+          curl -f -s http://localhost:3000/api/estudiantes
+
+          echo -e "\n--- 3. MODIFICAR registro #1 ---"
+          curl -f -s -X PUT http://localhost:3000/api/estudiantes/1 \
+            -H "Content-Type: application/json" \
+            -d '{"nombre":"Prueba Editada","correo":"prueba@github.com","carrera":"Ciberseguridad","estado":"Activo"}'
+
+          echo -e "\n--- 4. BORRAR registro #1 ---"
+          curl -f -s -X DELETE http://localhost:3000/api/estudiantes/1
+
+          kill $SERVER_PID
