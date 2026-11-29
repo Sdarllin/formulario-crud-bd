@@ -1,14 +1,26 @@
-name: Ejecutar y Probar Formulario CRUD
+name: CI y Despliegue Formulario CRUD
 
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-  workflow_dispatch: # Permite ejecutarlo manualmente con un botón desde GitHub
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  ejecutar-crud:
+  ci-y-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
 
     steps:
@@ -23,11 +35,15 @@ jobs:
       - name: 3. Instalar dependencias
         run: npm install
 
-      - name: 4. Iniciar servidor y verificar operaciones CRUD con SQLite
+      - name: 4. Levantar servidor y probar CRUD en el mismo entorno
         run: |
           npm start &
           SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
           sleep 3
+
+          echo "--- Verificar página principal ---"
+          curl -f -s -o /dev/null http://localhost:3000/
 
           echo "--- 1. INSERTAR registro ---"
           curl -f -s -X POST http://localhost:3000/api/estudiantes \
@@ -45,4 +61,14 @@ jobs:
           echo -e "\n--- 4. BORRAR registro #1 ---"
           curl -f -s -X DELETE http://localhost:3000/api/estudiantes/1
 
-          kill $SERVER_PID
+      - name: 5. Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 6. Empaquetar carpeta public
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './public'
+
+      - name: 7. Desplegar a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
