@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Registros (CRUD)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Formulario con Acceso a Base de Datos</h1>
+    <p class="subtitle">Insertar, consultar, modificar y borrar registros en SQLite</p>
+
+    <div id="mensaje" class="mensaje oculto" role="alert"></div>
+
+    <form id="registroForm" class="card">
+      <h2 id="formTitulo">Nuevo registro</h2>
+      <input type="hidden" id="registroId" />
+
+      <div class="grid">
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Ej. Ana María Pérez" />
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" required placeholder="Ej. ana.perez@ejemplo.com" />
+        </div>
+
+        <div class="campo">
+          <label for="carrera">Programa / Área</label>
+          <input type="text" id="carrera" name="carrera" required placeholder="Ej. Informática" />
+        </div>
+
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="acciones-form">
+        <button type="submit" id="btnGuardar" class="btn primario">Guardar registro</button>
+        <button type="button" id="btnCancelar" class="btn secundario oculto">Cancelar edición</button>
+      </div>
+    </form>
+
+    <section class="card">
+      <div class="barra-superior">
+        <h2>Registros guardados</h2>
+        <div class="busqueda">
+          <input type="search" id="buscarInput" placeholder="Buscar por nombre, correo o carrera..." />
+          <button type="button" id="btnBuscar" class="btn secundario">Consultar</button>
+          <button type="button" id="btnLimpiarFiltro" class="btn texto">Ver todos</button>
+        </div>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Carrera / Área</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody">
+            <tr>
+              <td colspan="6" class="centrado">Cargando registros...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "formulario-crud-bd",
+  "version": "1.0.0",
+  "description": "Formulario web con operaciones CRUD (Insertar, Consultar, Modificar y Borrar) conectado a SQLite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
